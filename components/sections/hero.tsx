@@ -1,0 +1,101 @@
+"use client"
+
+import Link from "next/link"
+import { motion } from "motion/react"
+import { ArrowRight, Play, Sparkles } from "lucide-react"
+import { Button } from "@/components/ui/button"
+import { Counter } from "@/components/counter"
+import { STATS } from "@/lib/site-data"
+
+export function Hero() {
+  return (
+    <section className="relative isolate overflow-hidden">
+      {/* Background */}
+      <div className="absolute inset-0 -z-10">
+        <div
+          className="absolute inset-0 bg-cover bg-center"
+          style={{ backgroundImage: "url(/hero-bg.png)" }}
+          aria-hidden="true"
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-background/70 via-background/85 to-background" />
+        <div className="absolute inset-0 grid-pattern opacity-[0.35]" />
+      </div>
+
+      <div className="mx-auto flex max-w-7xl flex-col items-center px-4 pb-20 pt-32 text-center sm:px-6 md:pt-40 lg:px-8">
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
+          className="inline-flex items-center gap-2 rounded-full border border-border bg-card/60 px-4 py-1.5 text-sm text-muted-foreground backdrop-blur"
+        >
+          <Sparkles className="size-3.5 text-primary" />
+          AI &amp; Software Innovation Studio
+        </motion.div>
+
+        <motion.h1
+          initial={{ opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7, delay: 0.05 }}
+          className="mt-6 max-w-4xl font-heading text-4xl font-extrabold leading-[1.05] tracking-tight text-balance sm:text-5xl md:text-6xl lg:text-7xl"
+        >
+          Building Future-Ready Digital Solutions with{" "}
+          <span className="brand-gradient-text">AI &amp; Software Innovation</span>
+        </motion.h1>
+
+        <motion.p
+          initial={{ opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7, delay: 0.15 }}
+          className="mt-6 max-w-2xl text-pretty text-base leading-relaxed text-muted-foreground sm:text-lg"
+        >
+          From AI automation and SaaS platforms to enterprise software, web apps, mobile applications,
+          and digital marketing, SYFA Digital helps businesses scale through technology.
+        </motion.p>
+
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7, delay: 0.25 }}
+          className="mt-9 flex flex-col items-center gap-3 sm:flex-row"
+        >
+          <Button
+            size="lg"
+            className="brand-gradient h-12 px-6 text-base text-white"
+            render={
+              <Link href="/contact">
+                Start Your Project <ArrowRight />
+              </Link>
+            }
+          />
+          <Button
+            variant="outline"
+            size="lg"
+            className="h-12 px-6 text-base"
+            render={
+              <Link href="/portfolio">
+                <Play /> Watch Showreel
+              </Link>
+            }
+          />
+        </motion.div>
+
+        {/* Stats */}
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7, delay: 0.35 }}
+          className="mt-16 grid w-full max-w-4xl grid-cols-2 gap-px overflow-hidden rounded-2xl border border-border bg-border md:grid-cols-4"
+        >
+          {STATS.map((s) => (
+            <div key={s.label} className="flex flex-col items-center gap-1 bg-card/70 px-4 py-6 backdrop-blur">
+              <span className="font-heading text-3xl font-bold text-foreground sm:text-4xl">
+                <Counter value={s.value} suffix={s.suffix} />
+              </span>
+              <span className="text-xs text-muted-foreground sm:text-sm">{s.label}</span>
+            </div>
+          ))}
+        </motion.div>
+      </div>
+    </section>
+  )
+}
