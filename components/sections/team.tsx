@@ -72,7 +72,7 @@ const team = [
   {
     name: "Taj ul Din",
     role: "SEO Expert",
-    image: "/team/taj.png",
+    image: "/team/Taj.png",
     desc: "Improves website rankings, increases organic traffic, and helps businesses grow through effective search engine optimization strategies.",
     links: {
       twitter: "#",
