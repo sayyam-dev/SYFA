@@ -1,3 +1,4 @@
+
 import {
   Bot,
   Code2,
@@ -23,9 +24,15 @@ import {
   Zap,
   Heart,
   type LucideIcon,
-} from "lucide-react"
+} from "lucide-react";
 
-export const ICONS: Record<string, LucideIcon> = {
+/**
+ * Central icon registry for SYFA Digital.
+ *
+ * Use these icons in service cards, feature sections,
+ * navigation items, and other reusable components.
+ */
+export const ICONS = {
   Bot,
   Code2,
   Smartphone,
@@ -49,4 +56,60 @@ export const ICONS: Record<string, LucideIcon> = {
   Target,
   Zap,
   Heart,
-}
+} satisfies Record<string, LucideIcon>;
+
+
+
+
+// import {
+//   Bot,
+//   Code2,
+//   Smartphone,
+//   Layers,
+//   Server,
+//   TrendingUp,
+//   Search,
+//   ShieldCheck,
+//   Users,
+//   Cpu,
+//   BadgeCheck,
+//   Workflow,
+//   Boxes,
+//   Contact,
+//   GraduationCap,
+//   HeartPulse,
+//   ShoppingCart,
+//   Building2,
+//   Truck,
+//   Sparkles,
+//   Target,
+//   Zap,
+//   Heart,
+//   type LucideIcon,
+// } from "lucide-react"
+
+// export const ICONS: Record<string, LucideIcon> = {
+//   Bot,
+//   Code2,
+//   Smartphone,
+//   Layers,
+//   Server,
+//   TrendingUp,
+//   Search,
+//   ShieldCheck,
+//   Users,
+//   Cpu,
+//   BadgeCheck,
+//   Workflow,
+//   Boxes,
+//   Contact,
+//   GraduationCap,
+//   HeartPulse,
+//   ShoppingCart,
+//   Building2,
+//   Truck,
+//   Sparkles,
+//   Target,
+//   Zap,
+//   Heart,
+// }
